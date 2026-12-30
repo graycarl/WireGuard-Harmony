@@ -12,6 +12,7 @@
 import { common } from '@kit.AbilityKit';
 import { fileIo as fs } from '@kit.CoreFileKit';
 import { hilog } from '@kit.PerformanceAnalysisKit';
+import { writeTextFile } from './FileUtil';
 
 const DOMAIN = 0x0000;
 const MAX_BYTES = 256 * 1024;
@@ -103,12 +104,7 @@ export class Logger {
   /** 把所有日志合并导出为一个文本文件。 */
   static async exportTo(destPath: string): Promise<void> {
     const lines = Logger.readAll();
-    const file = fs.openSync(destPath, fs.OpenMode.READ_WRITE | fs.OpenMode.CREATE | fs.OpenMode.TRUNC);
-    try {
-      fs.writeSync(file.fd, lines.length > 0 ? `${lines.join('\n')}\n` : '');
-    } finally {
-      fs.closeSync(file);
-    }
+    await writeTextFile(destPath, lines.length > 0 ? `${lines.join('\n')}\n` : '');
   }
 
   /** 订阅「有新日志」通知（日志页自动滚动用）。 */
