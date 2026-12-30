@@ -184,7 +184,7 @@ export struct SettingsPage {
       for (const record of records) {
         const config = RecordMapper.toConfig(record);
         const path = `${dir}/${record.name}.conf`;
-        writeTextFile(path, config.toWgQuickString());
+        await writeTextFile(path, config.toWgQuickString());
         confPaths.push(path);
       }
       await zlib.compressFiles(confPaths, zipPath, {});

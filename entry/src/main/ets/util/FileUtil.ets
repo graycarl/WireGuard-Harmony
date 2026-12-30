@@ -14,12 +14,12 @@ export function ensureDir(path: string): void {
 }
 
 /** 全量写入文本（覆盖）。 */
-export function writeTextFile(path: string, content: string): void {
-  const file = fs.openSync(path, fs.OpenMode.READ_WRITE | fs.OpenMode.CREATE | fs.OpenMode.TRUNC);
+export async function writeTextFile(path: string, content: string): Promise<void> {
+  const file = await fs.open(path, fs.OpenMode.READ_WRITE | fs.OpenMode.CREATE | fs.OpenMode.TRUNC);
   try {
-    fs.writeSync(file.fd, content);
+    await fs.write(file.fd, content);
   } finally {
-    fs.closeSync(file);
+    await fs.close(file);
   }
 }
 
